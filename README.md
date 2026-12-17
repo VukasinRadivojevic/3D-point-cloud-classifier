@@ -1,0 +1,1 @@
+A deep learning-based 3D point cloud classification project that processes 3D geometric data and predicts object categories using neural networks. Includes point cloud preprocessing, feature extraction, model training, and evaluation.
