@@ -8,21 +8,31 @@ Cilj je da se na skupovima ModelNet10 i ModelNet40 uporede tri pristupa klasifik
 2. neuronska mreža sopstvene arhitekture
 3. Point Cloud Transformer
 
-Projekat je u izradi. Završeni su priprema podataka i Random Forest.
+Projekat je u izradi. Završeni su priprema podataka i Random Forest, a sopstvena mreža je implementirana i čeka treniranje na GPU-u.
 
 ## Pokretanje
 
 Potreban je [uv](https://docs.astral.sh/uv/). Komande se izvršavaju iz korena repozitorijuma.
 
 ```bash
-uv sync --python 3.12
-uv run pytest -n 4
+uv sync --python 3.12 --extra nn
+uv run --extra nn pytest -n 4
 
 uv run python scripts/download_data.py modelnet10   # 473 MB
 uv run python scripts/preprocess.py modelnet10
 uv run python scripts/plot_samples.py
 uv run python scripts/run_forest.py modelnet10
 ```
+
+### Neuronske mreže
+
+```bash
+uv sync --python 3.12 --extra nn
+uv run --extra nn python scripts/train.py configs/local_net_synthetic.yaml   # brza provera na procesoru
+uv run --extra nn python scripts/evaluate.py checkpoints/local_net_synthetic_seed0
+```
+
+Za ModelNet je potreban GPU: [notebooks/colab_train.ipynb](notebooks/colab_train.ipynb) preuzima podatke, trenira i čuva rezultate na Google Drive-u.
 
 ## Podaci
 
