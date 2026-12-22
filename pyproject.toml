@@ -1,0 +1,22 @@
+[project]
+name = "pcc"
+version = "0.1.0"
+description = "Klasifikacija 3D oblaka tačaka: Random Forest, sopstvena mreža i Point Cloud Transformer"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+nn = ["torch>=2.2", "pyyaml>=6"]
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-xdist>=3.5"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
