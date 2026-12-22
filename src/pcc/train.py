@@ -13,8 +13,9 @@ from torch import Tensor, nn
 from pcc.data.augment import AugmentConfig, augment, subsample
 from pcc.metrics import classification_metrics
 from pcc.models.local_net import LocalNet
+from pcc.models.transformer import PointTransformer
 
-MODELS = {"local_net": LocalNet}
+MODELS = {"local_net": LocalNet, "transformer": PointTransformer}
 LOG_FIELDS = ("epoch", "lr", "train_loss", "train_accuracy", "val_loss", "val_accuracy",
               "val_mean_class_accuracy", "val_macro_f1", "seconds")
 

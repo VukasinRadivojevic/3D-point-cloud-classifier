@@ -25,15 +25,23 @@ def test_interrupted_training_gives_identical_model(tmp_path):
         fit(TrainConfig(seed=9), train, val, list(SHAPES), tmp_path / "b")
 
 
-@pytest.mark.parametrize("use_neighbors", [True, False])
-def test_network_can_overfit_32_objects(tmp_path, use_neighbors):
+@pytest.mark.parametrize(
+    ("model", "model_args"),
+    [
+        ("local_net", SMALL),
+        ("local_net", SMALL | {"use_neighbors": False}),
+        ("transformer", {"channels": 32, "n_layers": 2, "centers": [32, 16], "k": 8, "embedding": 32}),
+    ],
+    ids=["local", "pointwise", "transformer"],
+)
+def test_network_can_overfit_32_objects(tmp_path, model, model_args):
     data = make_dataset(8, 128, seed=0)
     config = TrainConfig(
-        model_args=SMALL | {"use_neighbors": use_neighbors, "dropout": 0.0}, n_points=128, epochs=40,
-        batch_size=16, lr=5e-3, label_smoothing=0.0, augment={"scale": 1, "shift": 0, "jitter": 0},
+        model=model, model_args=model_args | {"dropout": 0.0}, n_points=128, epochs=40, batch_size=16,
+        lr=5e-3, label_smoothing=0.0, augment={"scale": 1, "shift": 0, "jitter": 0},
     )
-    model = fit(config, data, data, list(SHAPES), tmp_path)
-    accuracy = (predict_logits(model, data[0], 128).argmax(1).numpy() == data[1]).mean()
+    trained = fit(config, data, data, list(SHAPES), tmp_path)
+    accuracy = (predict_logits(trained, data[0], 128).argmax(1).numpy() == data[1]).mean()
     assert accuracy >= 0.97
 
 
