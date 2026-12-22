@@ -1,0 +1,5 @@
+# Ablacija: isti domet u svim blokovima.
+dataset: modelnet10
+model: local_net
+model_args: {k: 16, dilations: [1, 1, 1]}
+epochs: 100

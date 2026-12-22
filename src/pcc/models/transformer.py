@@ -28,7 +28,8 @@ class NeighborEmbedding(nn.Module):
         self.mlp = shared_mlp([2 * c_in, c_out, c_out], dims=2)
 
     def forward(self, xyz: Tensor, features: Tensor) -> tuple[Tensor, Tensor]:
-        centers = farthest_point_sampling(xyz, self.n_centers)
+        # Za retke oblake zadržavaju se sve tačke, bez ponavljanja.
+        centers = farthest_point_sampling(xyz, min(self.n_centers, xyz.shape[1]))
         center_xyz = xyz.gather(1, centers.unsqueeze(2).expand(-1, -1, 3))
         center_features = gather_neighbors(features, centers.unsqueeze(2))
         neighbors = gather_neighbors(features, knn_indices(xyz, self.k, center_xyz))

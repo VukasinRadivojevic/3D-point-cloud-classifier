@@ -34,6 +34,15 @@ uv run --extra nn python scripts/evaluate.py checkpoints/local_net_synthetic_see
 
 Za ModelNet je potreban GPU: [notebooks/colab_train.ipynb](notebooks/colab_train.ipynb) preuzima podatke, trenira i čuva rezultate na Google Drive-u.
 
+### Eksperimenti i grafici
+
+```bash
+uv run --extra nn python scripts/robustness.py modelnet10 --forest-seeds 5   # otpornost Random Forest-a
+uv run --extra nn python scripts/robustness.py modelnet10 checkpoints/local_net_modelnet10_seed0
+uv run --extra nn python scripts/plot_examples.py checkpoints/local_net_modelnet10_seed0
+uv run --extra nn python scripts/make_report.py modelnet10   # tabela i grafici od svih rezultata
+```
+
 ## Podaci
 
 [ModelNet](https://modelnet.cs.princeton.edu/) (Wu i dr., *3D ShapeNets: A Deep Representation for Volumetric Shapes*, CVPR 2015) nije deo repozitorijuma, već se preuzima skriptom. Koristi se zvanična podela na trening i test skup.

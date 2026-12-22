@@ -80,3 +80,11 @@ def test_gradients_are_finite_for_duplicate_points(build):
     model = build()
     model(torch.zeros(2, 64, 3)).sum().backward()
     assert all(torch.isfinite(p.grad).all() for p in model.parameters())
+
+
+@pytest.mark.parametrize("build", [lambda: LocalNet(10, **SMALL), lambda: PointTransformer(10, k=32)], ids=["local", "transformer"])
+def test_sparse_cloud_does_not_depend_on_point_order(build):
+    torch.manual_seed(0)
+    model, xyz = build().eval(), torch.randn(2, 64, 3)
+    with torch.no_grad():
+        torch.testing.assert_close(model(xyz), model(xyz[:, torch.randperm(64)]), atol=1e-4, rtol=1e-3)

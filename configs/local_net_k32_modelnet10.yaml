@@ -1,0 +1,5 @@
+# Ablacija: više suseda.
+dataset: modelnet10
+model: local_net
+model_args: {k: 32, dilations: [1, 2, 4]}
+epochs: 100
