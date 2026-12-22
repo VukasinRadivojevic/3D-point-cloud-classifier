@@ -1,0 +1,7 @@
+# Mala mreža za brzu proveru na procesoru.
+dataset: synthetic
+model: transformer
+model_args: {channels: 64, n_layers: 2, centers: [64, 32], k: 8, embedding: 64}
+n_points: 256
+epochs: 10
+warmup_epochs: 1

@@ -1,0 +1,5 @@
+# Ablacija: obična pažnja umesto offset-attention sloja.
+dataset: modelnet10
+model: transformer
+model_args: {offset: false}
+epochs: 100

@@ -1,0 +1,12 @@
+{
+  "run": "transformer_synthetic_seed0",
+  "dataset": "synthetic",
+  "model": "transformer",
+  "seed": 0,
+  "parameters": 144500,
+  "accuracy": 0.975,
+  "mean_class_accuracy": 0.975,
+  "macro_f1": 0.9749774797317585,
+  "predict_ms_per_object": 0.8478167300017958,
+  "device": "cpu"
+}

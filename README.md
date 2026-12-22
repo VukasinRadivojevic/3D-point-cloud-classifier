@@ -8,7 +8,7 @@ Cilj je da se na skupovima ModelNet10 i ModelNet40 uporede tri pristupa klasifik
 2. neuronska mreža sopstvene arhitekture
 3. Point Cloud Transformer
 
-Projekat je u izradi. Završeni su priprema podataka i Random Forest, a sopstvena mreža je implementirana i čeka treniranje na GPU-u.
+Projekat je u izradi. Završeni su priprema podataka i Random Forest, a sopstvena mreža i Point Cloud Transformer su implementirani i treniraju se na GPU-u.
 
 ## Pokretanje
 

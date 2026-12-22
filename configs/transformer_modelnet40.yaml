@@ -1,0 +1,3 @@
+dataset: modelnet40
+model: transformer
+epochs: 100
