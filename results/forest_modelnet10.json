@@ -1,0 +1,33 @@
+{
+  "dataset": "modelnet10",
+  "points": 1024,
+  "trees": 200,
+  "seeds": 5,
+  "max_features": 10,
+  "min_leaf": 1,
+  "feature_ms_per_object": 0.5190547411723858,
+  "validation_accuracy": 0.9077694235588971,
+  "test": {
+    "accuracy": {
+      "mean": 0.838986784140969,
+      "std": 0.004698398459846175
+    },
+    "mean_class_accuracy": {
+      "mean": 0.8237116279069767,
+      "std": 0.0050413273124098636
+    },
+    "macro_f1": {
+      "mean": 0.8289033448223732,
+      "std": 0.005044515384503481
+    },
+    "fit_seconds": {
+      "mean": 2.5138067644009423,
+      "std": 0.006167036074938947
+    },
+    "predict_ms_per_object": {
+      "mean": 0.0633811246697834,
+      "std": 0.001600166533546622
+    }
+  },
+  "sklearn_validation_accuracy": 0.9047619047619048
+}
