@@ -1,0 +1,5 @@
+tačna\predviđena,sphere,cube,cylinder,torus
+sphere,50,0,0,0
+cube,0,50,0,0
+cylinder,0,0,50,0
+torus,0,0,0,50

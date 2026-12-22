@@ -1,0 +1,12 @@
+{
+  "run": "local_net_synthetic_seed0",
+  "dataset": "synthetic",
+  "model": "local_net",
+  "seed": 0,
+  "parameters": 99636,
+  "accuracy": 1.0,
+  "mean_class_accuracy": 1.0,
+  "macro_f1": 1.0,
+  "predict_ms_per_object": 2.16756969501148,
+  "device": "cpu"
+}

@@ -1,0 +1,5 @@
+# Ablacija: ista mreža bez lokalnog susedstva.
+dataset: modelnet10
+model: local_net
+model_args: {use_neighbors: false}
+epochs: 100

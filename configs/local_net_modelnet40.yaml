@@ -1,0 +1,4 @@
+dataset: modelnet40
+model: local_net
+model_args: {k: 16, dilations: [1, 2, 4]}
+epochs: 100

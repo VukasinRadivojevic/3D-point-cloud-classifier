@@ -1,0 +1,7 @@
+# Mala mreža za brzu proveru na procesoru.
+dataset: synthetic
+model: local_net
+model_args: {k: 8, channels: [16, 32, 64], embedding: 64}
+n_points: 256
+epochs: 10
+warmup_epochs: 1
